@@ -5,7 +5,7 @@
 //
 // 配置（在 profile 的 cordis.patch.yml 中以相同 id 覆盖）：
 //   imagePath: 本地壁纸图片绝对路径（png/jpg/jpeg/webp/gif，单图 ≤16MB）。
-//              留空则使用内置示例壁纸。
+//              留空则使用内置默认壁纸（assets/zhouye.jpg）。
 
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -22,7 +22,7 @@ const ROUTE_PNG = '/dsh-wallpaper/wallpaper.png'
 const ROUTE_CSS = '/dsh-wallpaper/wallpaper.css'
 const ROUTE_JS = '/dsh-wallpaper/wallpaper.js'
 
-const SAMPLE_PNG = join(dirname(fileURLToPath(import.meta.url)), 'assets', 'sample.png')
+const DEFAULT_IMAGE = join(dirname(fileURLToPath(import.meta.url)), 'assets', 'zhouye.jpg')
 
 const MIME_BY_EXT = {
   '.png': 'image/png',
@@ -86,7 +86,7 @@ export function apply(ctx) {
   const imagePath = String(ctx.config.imagePath || '').trim()
 
   let cachedBytes = null
-  let cachedMime = 'image/png'
+  let cachedMime = 'image/jpeg'
   const loadImage = async () => {
     if (cachedBytes) return cachedBytes
     if (imagePath) {
@@ -95,8 +95,8 @@ export function apply(ctx) {
       const ext = (imagePath.match(/\.[a-z0-9]+$/i) || [''])[0].toLowerCase()
       cachedMime = MIME_BY_EXT[ext] || 'application/octet-stream'
     } else {
-      cachedBytes = await readFile(SAMPLE_PNG)
-      cachedMime = 'image/png'
+      cachedBytes = await readFile(DEFAULT_IMAGE)
+      cachedMime = 'image/jpeg'
     }
     return cachedBytes
   }
