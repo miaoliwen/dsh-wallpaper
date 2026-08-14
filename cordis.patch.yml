@@ -1,0 +1,10 @@
+# dsh-wallpaper bundle patch：把插件挂载进 profile 的插件层。
+# 用户可用相同 id 在自己的 profile patch 中覆盖配置，例如：
+# - insert:
+#     - id: dsh-wallpaper
+#       name: 'dsh-wallpaper'
+#       config:
+#         imagePath: 'C:\\Users\\me\\Pictures\\wallpaper.png'
+- insert:
+    - id: dsh-wallpaper
+      name: 'dsh-wallpaper'

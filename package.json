@@ -1,0 +1,35 @@
+{
+  "name": "dsh-wallpaper",
+  "version": "1.0.0",
+  "description": "DSH (DeepSeek Harness) 壁纸插件：将本地图片注入为 Web 界面背景，右下角开关 + 透明度滑杆，localStorage 记忆。",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "wallpaper",
+    "background",
+    "plugin"
+  ],
+  "type": "module",
+  "main": "index.mjs",
+  "files": [
+    "index.mjs",
+    "cordis.patch.yml",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miaoliwen/dsh-wallpaper.git"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
