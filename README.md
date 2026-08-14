@@ -50,3 +50,7 @@ dsh plugin --profile web add link:D:\vibecoding\dsh-wallpaper
 ## License
 
 MIT
+
+## 素材说明
+
+内置示例壁纸 `assets/sample.png` 为程序生成，无版权问题。`assets/zhouye.jpg` 是作者个人使用的第三方壁纸图片（原文件名「【哲风壁纸】ins风-周也.png」，实际为 JPEG 格式），版权归原版权方所有，**不随 MIT 许可分发**，仅作个人使用素材保存于仓库。
